@@ -1,35 +1,46 @@
-# Lig4 - Jogo Clássico em C
+# Lig 4 em C
 
-Este é um projeto de implementação do clássico jogo Lig4 em C, desenvolvido como parte de um projeto acadêmico.
+O clássico Lig 4 (Connect Four) para dois jogadores no terminal, escrito em C.
 
-## Descrição
+![C](https://img.shields.io/badge/C-A8B9CC?logo=c&logoColor=black)
 
-O Lig4 é um jogo de estratégia para dois jogadores, onde o objetivo é alinhar quatro peças consecutivas na horizontal, vertical ou diagonal em um tabuleiro de 6 linhas por 7 colunas. Este projeto implementa uma versão jogável em console desse jogo.
+## Como jogar
 
-## Como Jogar
+Dois jogadores se alternam (`X` e `O`) escolhendo uma coluna de 1 a 7. Vence quem alinhar quatro peças na horizontal, na vertical ou na diagonal. Se o tabuleiro encher sem vencedor, a partida termina empatada.
 
-1. **Início**: O jogo começa com um tabuleiro vazio.
-2. **Jogadores**: Dois jogadores se alternam para inserir suas peças ('X' e 'O') em uma das colunas.
-3. **Objetivo**: O primeiro jogador a conseguir alinhar quatro peças consecutivas vence o jogo.
-4. **Termo do Jogo**: O jogo termina quando um jogador vence ou o tabuleiro está cheio sem um vencedor.
+```
+| | | | | | | |
+| | | | | | | |
+| | | | | | | |
+| | | |O| | | |
+| | |X|X| | | |
+| |O|X|O|X| | |
+ 1 2 3 4 5 6 7
+```
 
-## Instalação
+## Como funciona
 
-Para compilar e executar o jogo, siga as instruções abaixo:
+- O tabuleiro é uma matriz 6 x 7 de inteiros
+- `inserirJogada` valida a coluna e solta a peça na primeira linha livre, de baixo para cima
+- `ganhador` verifica as quatro direções após cada jogada
+- `imprimirTabuleiro` desenha o estado atual da partida
 
-1. **Clone o repositório**:
-   ```bash
-   git clone https://github.com/seu-usuario/lig4.git
+## Como executar
 
-2. **Compile o código**:
-   ```bash
-   gcc lig4.c -o lig4
+Requisito: um compilador C, como o GCC.
 
-3. **Execute o jogo**:
-   ```bash
-   ./lig4
+```bash
+git clone https://github.com/kauacarrijo/connect-four-c.git
+cd connect-four-c
+gcc lig4.c -o lig4
+./lig4
+```
 
-## Uso
-- Ao iniciar o jogo, você verá um tabuleiro vazio com as colunas numeradas de 1 a 7.
-- Cada jogador insere sua jogada escolhendo o número da coluna onde deseja colocar sua peça.
-- O jogo continua até que um jogador vença ou o tabuleiro fique cheio.
+## Próximos passos
+
+- Tratar entradas que não sejam números
+- Adicionar um modo contra o computador
+
+## Sobre
+
+Projeto acadêmico, desenvolvido na faculdade.
